@@ -1,0 +1,2 @@
+# Não requer bibliotecas externas
+# Python 3.7+ já possui todas as bibliotecas necessárias (json, sys, os)
