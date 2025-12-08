@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/x-icon" href="components/images/favicon.ico">
+    <link rel="icon" type="image/svg+xml" href="components/images/favicon.svg">
+    <link rel="icon" type="image/png" sizes="32x32" href="components/images/favicon.png">
+    <link rel="apple-touch-icon" href="components/images/favicon.png">
+    <link href="https://fonts.googleapis.com/css?family=Inter:300,600,700,900" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" crossorigin="anonymous">
+    <title>CMP1063 | Conversor de Autômatos</title>
+    <link rel="stylesheet" href="styles.css?v=2.1">
+</head>
+<body>
+    <header>
+        <img src="components/images/escola.png" alt="Logo" onerror="this.style.display='none'">
+    </header>
+    <div class="stripe yellow-stripe"></div>
+    <div class="stripe red-stripe"></div>
+
+    <div class="container">
+        <a href="/" class="back-link">
+            <img src="components/images/seta.svg" alt="Voltar" onerror="this.style.display='none'">
+            <span>Início</span>
+        </a>
+
+        <h1>Conversor de Autômatos</h1>
+        <p>AFND → AFD usando Construção de Subconjuntos</p>
+
+        <div class="main-content">
+            <!-- Seção de Entrada -->
+            <section class="input-section">
+                <div class="section-header">
+                    <h2 class="section-title">
+                        <i class="fas fa-file-code"></i> Entrada - AFND
+                    </h2>
+                    <div class="button-group">
+                        <button id="btnExemplos" class="btn btn-secondary">
+                            <i class="fas fa-folder-open"></i> Carregar Exemplo
+                        </button>
+                        <button id="btnLimpar" class="btn btn-secondary">
+                            <i class="fas fa-trash"></i> Limpar
+                        </button>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <label for="inputAFND">Cole ou edite o JSON do AFND:</label>
+                    <textarea id="inputAFND" rows="20" placeholder='{
+  "estados": ["q0", "q1", "q2"],
+  "alfabeto": ["a", "b"],
+  "estado_inicial": "q0",
+  "estados_finais": ["q2"],
+  "transicoes": {
+    "q0": {
+      "a": ["q0", "q1"],
+      "b": ["q0"]
+    },
+    "q1": {
+      "b": ["q2"]
+    },
+    "q2": {}
+  }
+}'></textarea>
+                    <div id="inputError" class="error-message"></div>
+                    <button id="btnConverter" class="btn btn-primary">
+                        <i class="fas fa-sync-alt"></i> Converter para AFD
+                    </button>
+                </div>
+            </section>
+
+            <!-- Seção de Saída -->
+            <section class="output-section">
+                <div class="section-header">
+                    <h2 class="section-title">
+                        <i class="fas fa-check-circle"></i> Saída - AFD
+                    </h2>
+                    <button id="btnSalvar" class="btn btn-secondary" disabled>
+                        <i class="fas fa-save"></i> Salvar JSON
+                    </button>
+                </div>
+
+                <div id="loading" class="loading" style="display: none;">
+                    <div class="spinner"></div>
+                    <p>Convertendo...</p>
+                </div>
+
+                <div id="resultado" style="display: none;">
+                    <!-- Informações do AFND -->
+                    <div class="card">
+                        <h3><i class="fas fa-info-circle"></i> AFND Original</h3>
+                        <div id="infoAFND"></div>
+                    </div>
+
+                    <!-- Informações do AFD -->
+                    <div class="card">
+                        <h3><i class="fas fa-info-circle"></i> AFD Resultante</h3>
+                        <div id="infoAFD"></div>
+                    </div>
+
+                    <!-- Tabela de Transições -->
+                    <div class="card">
+                        <h3><i class="fas fa-table"></i> Tabela de Transições do AFD</h3>
+                        <div id="tabelaTransicoes"></div>
+                    </div>
+
+                    <!-- Teste de Cadeias -->
+                    <div class="card">
+                        <h3><i class="fas fa-vial"></i> Testar Cadeias</h3>
+                        <div class="test-input">
+                            <input type="text" id="inputCadeia" placeholder="Digite uma cadeia (deixe vazio para ε)">
+                            <button id="btnTestar" class="btn btn-primary">
+                                <i class="fas fa-play"></i> Testar
+                            </button>
+                        </div>
+                        <div id="resultadoTeste"></div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- Modal para Exemplos -->
+        <div id="modalExemplos" class="modal" style="display: none;">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2><i class="fas fa-folder-open"></i> Selecione um Exemplo</h2>
+                    <span class="close">&times;</span>
+                </div>
+                <div id="listaExemplos" class="modal-body"></div>
+            </div>
+        </div>
+
+        <footer>
+            <p>© 2025 Eliseu Rodrigues. Todos os direitos reservados.</p>
+        </footer>
+    </div>
+
+    <script src="app.js?v=2.1"></script>
+</body>
+</html>

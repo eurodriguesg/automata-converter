@@ -1,0 +1,12 @@
+{
+  "estados": ["q0"],
+  "alfabeto": ["a", "b"],
+  "estado_inicial": "q0",
+  "estados_finais": ["q0"],
+  "transicoes": {
+    "q0": {
+      "a": ["q0"],
+      "b": ["q0"]
+    }
+  }
+}

@@ -48,6 +48,23 @@ Esta pasta contém exemplos de Autômatos Finitos Não Determinísticos para tes
 
 ---
 
+## exemplo4.json
+**Descrição**: AFND que aceita a cadeia vazia e cadeias com número par de símbolos
+
+**Linguagem**: L = {ε, ab, abab, ababab, ...}
+
+**Características**:
+- **Estado inicial é também final** (aceita cadeia vazia!)
+- Ciclo: q0 → q1 → q0
+
+**Exemplos de cadeias**:
+- ✅ Aceita: "" (vazia), "ab", "abab", "ababab"
+- ❌ Rejeita: "a", "b", "aba", "ababa"
+
+**💡 Use este exemplo para entender como cadeia vazia funciona!**
+
+---
+
 ## Como usar
 
 Execute o conversor com qualquer exemplo:

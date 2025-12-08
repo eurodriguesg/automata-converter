@@ -17,6 +17,7 @@ O programa recebe como entrada um AFND definido em formato JSON e realiza a conv
 
 ### Pré-requisitos
 - Python 3.7 ou superior
+- Navegador web moderno (para interface web)
 
 ### Instalação
 ```bash
@@ -27,14 +28,33 @@ cd automata-converter
 # Não há dependências externas necessárias
 ```
 
-### Executando o Conversor
+### 🌐 Opção 1: Interface Web (Recomendado!)
 
 ```bash
-python main.py exemplos/exemplo1.json
+# Iniciar servidor web
+python server.py
+
+# Abrir navegador em: http://localhost:8000
 ```
 
-Ou para modo interativo:
+**Características da Interface Web:**
+- ✨ Interface moderna e intuitiva
+- 📂 Carregar exemplos com um clique
+- 🔄 Conversão visual com feedback
+- 📊 Tabela de transições formatada
+- 🧪 Testar cadeias interativamente
+- 💾 Salvar AFD em JSON
+- 📱 Design responsivo
+
+> 📖 **Guia completo**: Veja [WEB_GUIDE.md](WEB_GUIDE.md) para detalhes
+
+### 💻 Opção 2: Linha de Comando
+
 ```bash
+# Com arquivo específico
+python main.py exemplos/exemplo1.json
+
+# Modo interativo
 python main.py
 ```
 
